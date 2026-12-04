@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Course Merge Manager guided wizard prototype">
+    <title>Course Merge Manager — Wizard Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="instui-theme-light">
+    <main class="page" data-wizard>
+        <header class="page-header">
+            <div class="brand-mark" aria-hidden="true">CM</div>
+            <div>
+                <p class="eyebrow">Course Merge Manager · Design preview</p>
+                <h1>Let’s manage your course sections</h1>
+                <p class="intro">Answer a few questions and review exactly what will happen before confirming.</p>
+            </div>
+        </header>
+
+        <aside class="preview-notice" role="note">
+            <span aria-hidden="true">ⓘ</span>
+            <p><strong>Browser-only prototype.</strong> Sample data is fictional. Nothing is sent to Canvas, LMIS, or a database.</p>
+            <button type="button" class="link-button" data-action="start-over">Start over</button>
+        </aside>
+
+        <nav class="stepper" aria-label="Wizard progress">
+            <ol>
+                <li class="step-indicator is-current" data-indicator="0" data-label="Choose task"><span>1</span><strong>Choose task</strong></li>
+                <li class="step-indicator" data-indicator="1" data-label="Choose course"><span>2</span><strong>Choose course</strong></li>
+                <li class="step-indicator" data-indicator="2" data-label="Choose sections"><span>3</span><strong>Choose sections</strong></li>
+                <li class="step-indicator" data-indicator="3" data-label="Review"><span>4</span><strong>Review</strong></li>
+            </ol>
+        </nav>
+
+        <section class="wizard-card" aria-live="polite">
+            <section class="wizard-step is-active" data-step="0" aria-labelledby="step-title-0">
+                <p class="eyebrow" data-step-label>Step 1 of 4</p>
+                <h2 id="step-title-0" tabindex="-1">What would you like to do?</h2>
+                <p class="step-intro">Choose the task you want to complete. We’ll show only the options you need.</p>
+                <div class="action-options" role="radiogroup" aria-label="Choose a course merge task">
+                    <label class="action-option">
+                        <input type="radio" name="action" value="create">
+                        <span class="action-icon" aria-hidden="true">＋</span>
+                        <span><strong>Create a merged course</strong><small>Choose a base course and combine sections into a new merged course.</small></span>
+                        <span class="radio-indicator" aria-hidden="true"></span>
+                    </label>
+                    <label class="action-option">
+                        <input type="radio" name="action" value="add">
+                        <span class="action-icon" aria-hidden="true">↗</span>
+                        <span><strong>Add sections</strong><small>Add one or more sections to a merged course that already exists.</small></span>
+                        <span class="radio-indicator" aria-hidden="true"></span>
+                    </label>
+                    <label class="action-option">
+                        <input type="radio" name="action" value="remove">
+                        <span class="action-icon" aria-hidden="true">−</span>
+                        <span><strong>Remove sections</strong><small>Remove selected sections from a merged course.</small></span>
+                        <span class="radio-indicator" aria-hidden="true"></span>
+                    </label>
+                    <label class="action-option">
+                        <input type="radio" name="action" value="unmerge">
+                        <span class="action-icon" aria-hidden="true">↶</span>
+                        <span><strong>Unmerge a course</strong><small>Undo a merge and restore its sections to their original course shells.</small></span>
+                        <span class="radio-indicator" aria-hidden="true"></span>
+                    </label>
+                </div>
+                <p class="validation-message" data-error="action" role="alert"></p>
+            </section>
+
+            <section class="wizard-step" data-step="1" aria-labelledby="step-title-1" hidden>
+                <p class="eyebrow" data-step-label>Step 2 of 4</p>
+                <h2 id="step-title-1" data-target-heading tabindex="-1">Choose a course</h2>
+                <p class="step-intro" data-target-intro></p>
+                <div class="field-group" data-create-name-field>
+                    <label for="merge-name">Name for the new merged course</label>
+                    <input id="merge-name" name="merge-name" maxlength="255" placeholder="ex: Math 110 201516SPUP Sec 1-5">
+                </div>
+                <fieldset class="field-group base-course-field" data-base-field>
+                    <legend id="base-course-label">Base course</legend>
+                    <label class="search-label" for="base-course-search">Search base courses</label>
+                    <input id="base-course-search" class="course-search" type="search" placeholder="Name, SIS ID, semester, campus, or section" autocomplete="off">
+                    <div id="base-course" class="base-course-list" role="radiogroup" aria-labelledby="base-course-label"></div>
+                    <p class="search-empty" data-base-empty hidden>No base courses match your search.</p>
+                    <p class="field-hint">The base course is the destination and retains its course content.</p>
+                </fieldset>
+                <fieldset class="field-group base-course-field" data-merge-field hidden>
+                    <legend id="merged-course-label">Merged course</legend>
+                    <label class="search-label" for="merged-course-search">Search merged courses</label>
+                    <input id="merged-course-search" class="course-search" type="search" placeholder="Course name, SIS ID, or semester" autocomplete="off">
+                    <div id="merged-course" class="base-course-list" role="radiogroup" aria-labelledby="merged-course-label"></div>
+                    <p class="search-empty" data-merged-empty hidden>No merged courses match your search.</p>
+                </fieldset>
+                <p class="validation-message" data-error="target" role="alert"></p>
+            </section>
+
+            <section class="wizard-step" data-step="2" aria-labelledby="step-title-2" hidden>
+                <p class="eyebrow" data-step-label>Step 3 of 4</p>
+                <h2 id="step-title-2" data-sections-heading tabindex="-1">Choose sections</h2>
+                <p class="step-intro" data-sections-intro></p>
+                <div class="warning-note" data-loss-warning><strong>Before you continue:</strong> Sections must be unpublished. Content in sections being merged will not be retained after the merge.</div>
+                <div class="section-search">
+                    <label for="section-search">Search sections</label>
+                    <input id="section-search" class="course-search" type="search" placeholder="Course name, SIS ID, semester, campus, or section" autocomplete="off">
+                </div>
+                <div class="course-list" data-course-list aria-label="Available sections"></div>
+                <p class="empty-state" data-empty hidden></p>
+                <p class="validation-message" data-error="sections" role="alert"></p>
+            </section>
+
+            <section class="wizard-step" data-step="3" aria-labelledby="step-title-3" hidden>
+                <p class="eyebrow" data-step-label>Step 4 of 4</p>
+                <h2 id="step-title-3" tabindex="-1">Review your changes</h2>
+                <p class="step-intro" data-review-intro></p>
+                <div class="tree-panel">
+                    <div class="tree-heading"><span class="tree-root-icon" aria-hidden="true">▣</span><div><span class="tree-label" data-tree-label>Base course</span><strong data-tree-root></strong><small data-tree-root-meta></small></div></div>
+                    <ul class="course-tree" data-course-tree></ul>
+                </div>
+                <div class="purpose-check">
+                    <strong>Educational or pedagogical purpose</strong>
+                    <p>Students in these sections will have an opportunity to interact or collaborate for course-related educational purposes during the semester.</p>
+                    <label><input type="checkbox" data-purpose-check> I confirm this merge is for an educational or pedagogical purpose.</label>
+                </div>
+                <p class="validation-message" data-error="review" role="alert"></p>
+                <div class="completion-message" data-completion role="status" hidden></div>
+            </section>
+
+            <footer class="wizard-controls">
+                <button type="button" class="button button-secondary" data-action="back" hidden>Back</button>
+                <span class="controls-spacer"></span>
+                <button type="button" class="button button-primary" data-action="next">Continue</button>
+                <button type="button" class="button button-primary" data-action="confirm" hidden>Confirm in prototype</button>
+            </footer>
+        </section>
+
+        <footer class="page-footer">Prototype only · No actual course or section changes are made.</footer>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
