@@ -101,6 +101,10 @@
                     <label for="section-search">Search sections</label>
                     <input id="section-search" class="course-search" type="search" placeholder="Course name, SIS ID, semester, campus, or section" autocomplete="off">
                 </div>
+                <div class="section-list-header">
+                    <span>Available sections</span>
+                    <span data-section-count aria-live="polite"></span>
+                </div>
                 <div class="course-choice-list" data-course-list aria-label="Available sections"></div>
                 <p class="empty-state" data-empty hidden></p>
                 <p class="validation-message" data-error="sections" role="alert"></p>

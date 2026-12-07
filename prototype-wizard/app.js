@@ -119,12 +119,19 @@
         const assigned = new Set(merges.flatMap(merge => merge.sections));
         if (action === 'remove') {
             const merge = currentMerge();
-            return merge ? merge.sections.filter(id => id !== merge.baseId).map(byId).filter(Boolean) : [];
+            return merge
+                ? merge.sections.filter(id => id !== merge.baseId).map(byId).filter(course => course?.state === 'unpublished')
+                : [];
         }
         const excluded = new Set(assigned);
         const base = action === 'create' ? selectedTargetCourse() : null;
         if (base) excluded.add(base.id);
-        return courses.filter(course => !excluded.has(course.id));
+        return courses.filter(course => course.state === 'unpublished' && !excluded.has(course.id));
+    }
+
+    function updateSectionCount(shownCount = one('[data-course-list]').querySelectorAll('[data-section-choice]').length) {
+        const count = one('[data-section-count]');
+        if (count) count.textContent = `${shownCount} shown · ${selectedSections.length} selected`;
     }
 
     function renderSections() {
@@ -132,19 +139,21 @@
         one('[data-sections-heading]').textContent = isRemove ? 'Choose sections to remove' : action === 'add' ? 'Choose sections to add' : 'Choose sections to merge';
         one('[data-sections-intro]').textContent = isRemove
             ? 'The base course stays in place. Select the sections to remove from this merged course.'
-            : 'Select one or more eligible unpublished sections. Published sections are not available for merging.';
+            : 'Select one or more eligible unpublished sections.';
         one('[data-loss-warning]').hidden = isRemove;
         const available = availableSections();
         const filtered = available.filter(course => matchesCourse(course, sectionSearch));
+        updateSectionCount(filtered.length);
+        one('[data-course-list]').setAttribute('aria-label', isRemove ? 'Available sections to remove' : action === 'add' ? 'Available sections to add' : 'Available sections to merge');
         one('[data-empty]').hidden = filtered.length > 0;
         one('[data-empty]').textContent = available.length === 0
             ? 'No eligible sections are available for this selection.'
             : 'No sections match your search. Try another course name, SIS ID, semester, campus, or section.';
         one('[data-course-list]').innerHTML = filtered.map(course => {
             const checked = selectedSections.includes(course.id);
-            return `<label class="course-option ${course.state === 'published' ? 'is-disabled' : ''}">
-                <input type="checkbox" name="section" value="${escapeHtml(course.id)}" ${checked ? 'checked' : ''} ${course.state === 'published' ? 'disabled' : ''}>
-                <span><strong>${escapeHtml(courseLabel(course))}</strong><small>${escapeHtml(course.name)} · ${escapeHtml(course.term)}${course.state === 'published' ? ' · Published — unavailable' : ''}</small></span>
+            return `<label class="course-choice ${checked ? 'is-selected' : ''}" data-section-choice>
+                <input class="form-check-input" type="checkbox" name="section" value="${escapeHtml(course.id)}" ${checked ? 'checked' : ''}>
+                <span class="course-choice-content"><strong>${escapeHtml(courseLabel(course))}</strong><small>${escapeHtml(course.name)} - ${escapeHtml(course.term)}</small></span>
             </label>`;
         }).join('');
     }
@@ -174,6 +183,11 @@
             if (action === 'add') children = [...children, ...selectedSections.map(byId).filter(Boolean)];
         }
 
+        const isChanged = course => action === 'add'
+            ? selectedSections.includes(course.id)
+            : action === 'remove' ? removing.has(course.id) : true;
+        children = [...children.filter(isChanged), ...children.filter(course => !isChanged(course))];
+
         one('[data-review-intro]').textContent = intro;
         one('[data-step="3"] h2').textContent = action === 'unmerge' ? 'Review unmerge' : 'Review your changes';
         one('[data-tree-label]').textContent = 'Base course';
@@ -185,10 +199,30 @@
                 : `Merged course: ${currentMerge()?.name || ''}`;
         tree.innerHTML = children.length ? children.map(course => {
             const isRemoved = removing.has(course.id);
-            const description = isRemoved ? 'Will be removed from the merged course'
-                : action === 'unmerge' ? 'Will be restored to its original course shell'
-                    : 'Section in merged course';
-            return `<li class="${isRemoved ? 'is-removed' : ''}"><strong>${escapeHtml(courseLabel(course))}</strong><small>${description}</small>${isRemoved ? '<span class="tree-status">Will be removed</span>' : ''}</li>`;
+            const isBeingAdded = action === 'add' && selectedSections.includes(course.id);
+            let description;
+            let status;
+            let statusClass;
+
+            if (action === 'add') {
+                description = isBeingAdded ? 'New section selected for this merged course' : 'Currently in this merged course';
+                status = isBeingAdded ? 'Will be added' : 'Already in merged course';
+                statusClass = isBeingAdded ? 'tree-status--added' : 'tree-status--existing';
+            } else if (action === 'remove') {
+                description = isRemoved ? 'Selected for removal' : 'Will stay in this merged course';
+                status = isRemoved ? 'Will be removed' : 'Will remain';
+                statusClass = isRemoved ? 'tree-status--removed' : 'tree-status--existing';
+            } else if (action === 'unmerge') {
+                description = 'Original section to be restored';
+                status = 'Will be restored';
+                statusClass = 'tree-status--restored';
+            } else {
+                description = 'Selected for the new merged course';
+                status = 'Will be added';
+                statusClass = 'tree-status--added';
+            }
+
+            return `<li class="${isRemoved ? 'is-removed' : ''}"><strong>${escapeHtml(courseLabel(course))}</strong><small>${description}</small><span class="tree-status ${statusClass}">${status}</span></li>`;
         }).join('') : `<li><strong>No additional sections</strong><small>${action === 'unmerge' ? 'The base course will be restored as a standalone course.' : 'The base course remains the root of this merged course.'}</small></li>`;
         one('.purpose-check').hidden = action === 'unmerge';
         one('[data-action="confirm"]').textContent = action === 'unmerge' ? 'Unmerge selected course' : 'Confirm in prototype';
@@ -295,6 +329,8 @@
         if (event.target.matches('input[name="section"]')) {
             if (event.target.checked && !selectedSections.includes(event.target.value)) selectedSections.push(event.target.value);
             if (!event.target.checked) selectedSections = selectedSections.filter(id => id !== event.target.value);
+            event.target.closest('[data-section-choice]').classList.toggle('is-selected', event.target.checked);
+            updateSectionCount();
             setError('sections');
         }
         if (currentStep === 2 && event.target.name === 'merged-course') renderSections();
