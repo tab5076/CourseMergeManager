@@ -13,7 +13,6 @@
             <div class="brand-mark" aria-hidden="true">CM</div>
             <div>
                 <p class="eyebrow">Course Merge Manager · Design preview</p>
-                <h1>Let’s manage your course sections</h1>
                 <p class="intro">Answer a few questions and review exactly what will happen before confirming.</p>
             </div>
         </header>
@@ -79,7 +78,7 @@
                     <legend id="base-course-label">Base course</legend>
                     <label class="search-label" for="base-course-search">Search base courses</label>
                     <input id="base-course-search" class="course-search" type="search" placeholder="Name, SIS ID, semester, campus, or section" autocomplete="off">
-                    <div id="base-course" class="base-course-list" role="radiogroup" aria-labelledby="base-course-label"></div>
+                    <div id="base-course" class="course-choice-list" role="radiogroup" aria-labelledby="base-course-label"></div>
                     <p class="search-empty" data-base-empty hidden>No base courses match your search.</p>
                     <p class="field-hint">The base course is the destination and retains its course content.</p>
                 </fieldset>
@@ -87,7 +86,7 @@
                     <legend id="merged-course-label">Merged course</legend>
                     <label class="search-label" for="merged-course-search">Search merged courses</label>
                     <input id="merged-course-search" class="course-search" type="search" placeholder="Course name, SIS ID, or semester" autocomplete="off">
-                    <div id="merged-course" class="base-course-list" role="radiogroup" aria-labelledby="merged-course-label"></div>
+                    <div id="merged-course" class="course-choice-list" role="radiogroup" aria-labelledby="merged-course-label"></div>
                     <p class="search-empty" data-merged-empty hidden>No merged courses match your search.</p>
                 </fieldset>
                 <p class="validation-message" data-error="target" role="alert"></p>
@@ -102,7 +101,7 @@
                     <label for="section-search">Search sections</label>
                     <input id="section-search" class="course-search" type="search" placeholder="Course name, SIS ID, semester, campus, or section" autocomplete="off">
                 </div>
-                <div class="course-list" data-course-list aria-label="Available sections"></div>
+                <div class="course-choice-list" data-course-list aria-label="Available sections"></div>
                 <p class="empty-state" data-empty hidden></p>
                 <p class="validation-message" data-error="sections" role="alert"></p>
             </section>
