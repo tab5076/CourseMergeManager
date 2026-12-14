@@ -9,21 +9,36 @@
 </head>
 <body class="instui-theme-light">
     <main class="page" data-wizard>
-        <header class="page-header">
+        <!--<header class="page-header">
             <div class="brand-mark" aria-hidden="true">CM</div>
             <div>
                 <p class="eyebrow">Course Merge Manager · Design preview</p>
                 <p class="intro">Answer a few questions and review exactly what will happen before confirming.</p>
             </div>
-        </header>
+        </header>-->
 
         <aside class="preview-notice" role="note">
             <span aria-hidden="true">ⓘ</span>
             <p><strong>Browser-only prototype.</strong> Sample data is fictional. Nothing is sent to Canvas, LMIS, or a database.</p>
-            <button type="button" class="link-button" data-action="start-over">Start over</button>
+            <!--<button type="button" class="link-button" data-action="start-over">Start over</button>-->
         </aside>
 
-        <nav class="stepper" aria-label="Wizard progress">
+        <section class="purpose-landing" data-purpose-landing aria-labelledby="wizard-purpose-title">
+            <p class="eyebrow">Before you begin</p>
+            <h2 id="wizard-purpose-title">Confirmation of Educational or Pedagogical Purpose of Canvas Section Merge</h2>
+            <p>Please review the following to ensure you are able to merge the sections. Note: the instructor of record must acknowledge understanding and consent to merge sections.</p>
+            <p>If your students will have occasion to see each other in the same classroom or collaborate (physically or online) with each other for educational or pedagogical reasons related to the course during the semester, the sections can be merged in Canvas. Click Yes to continue and merge sections.</p>
+            <p>If you teach several sections of the same course but the students do not interact with each other for educational or pedagogical reasons related to the course in a classroom or online, the sections cannot be merged in Canvas. Click Cancel to exit.</p>
+            <p>If you have any questions about FERPA and online course-sites that involve more than one enrollment section, please contact the Office of the University Registrar at 814-863-3681 or email <a href="mailto:registrar@psu.edu">registrar@psu.edu</a>.</p>
+            <p>If you have questions about the Merge Course Manager tool please email support staff at <a href="mailto:LMSsupport@psu.edu">LMSsupport@psu.edu</a>.</p>
+            <div class="purpose-actions">
+                <button type="button" class="button button-secondary" data-action="cancel-purpose">Cancel</button>
+                <button type="button" class="button button-primary" data-action="continue-purpose">Yes, continue</button>
+            </div>
+            <p class="purpose-status" data-purpose-status role="status" aria-live="polite"></p>
+        </section>
+
+        <nav class="stepper" aria-label="Wizard progress" hidden>
             <ol>
                 <li class="step-indicator is-current" data-indicator="0" data-label="Choose task"><span>1</span><strong>Choose task</strong></li>
                 <li class="step-indicator" data-indicator="1" data-label="Choose course"><span>2</span><strong>Choose course</strong></li>
@@ -32,11 +47,10 @@
             </ol>
         </nav>
 
-        <section class="wizard-card" aria-live="polite">
+        <section class="wizard-card" aria-live="polite" hidden>
             <section class="wizard-step is-active" data-step="0" aria-labelledby="step-title-0">
                 <p class="eyebrow" data-step-label>Step 1 of 4</p>
                 <h2 id="step-title-0" tabindex="-1">What would you like to do?</h2>
-                <p class="step-intro">Choose the task you want to complete. We’ll show only the options you need.</p>
                 <div class="action-options" role="radiogroup" aria-label="Choose a course merge task">
                     <label class="action-option">
                         <input type="radio" name="action" value="create">
@@ -116,18 +130,18 @@
                 <p class="step-intro" data-review-intro></p>
                 <div class="tree-panel">
                     <div class="tree-heading"><span class="tree-root-icon" aria-hidden="true">▣</span><div><span class="tree-label" data-tree-label>Base course</span><strong data-tree-root></strong><small data-tree-root-meta></small></div></div>
+                    <p class="creation-relationship" data-create-relationship hidden>The selected base course is used to create the new merged course below.</p>
                     <ul class="course-tree" data-course-tree></ul>
                 </div>
-                <div class="purpose-check">
-                    <strong>Educational or pedagogical purpose</strong>
-                    <p>Students in these sections will have an opportunity to interact or collaborate for course-related educational purposes during the semester.</p>
-                    <label><input type="checkbox" data-purpose-check> I confirm this merge is for an educational or pedagogical purpose.</label>
+                <div class="post-confirmation-option">
+                    <label><input type="checkbox" data-navigate-after-confirm> Take me to the resulting course after confirming</label>
+                    <p>Course navigation will be available in the live app; this prototype does not navigate.</p>
                 </div>
-                <p class="validation-message" data-error="review" role="alert"></p>
                 <div class="completion-message" data-completion role="status" hidden></div>
             </section>
 
             <footer class="wizard-controls">
+                <button type="button" class="button button-secondary" data-action="start-over" data-review-start-over hidden>Start over</button>
                 <button type="button" class="button button-secondary" data-action="back" hidden>Back</button>
                 <span class="controls-spacer"></span>
                 <button type="button" class="button button-primary" data-action="next">Continue</button>

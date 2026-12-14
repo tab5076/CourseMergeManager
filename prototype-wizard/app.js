@@ -12,9 +12,27 @@
         { id: 'c116', sisId: '22611---6201', name: 'Introduction to Psychology', term: '202526SP', campus: 'UP', mode: 'H7', subject: 'PSYCH', catalog: '100', section: '001', state: 'unpublished' },
         { id: 'c117', sisId: '22611---6202', name: 'Introduction to Psychology', term: '202526SP', campus: 'WORLD', mode: 'WEB', subject: 'PSYCH', catalog: '100', section: 'W01', state: 'unpublished' },
         { id: 'c119', sisId: '22581---6301', name: 'Technical Writing', term: '202526FA', campus: 'UP', mode: 'WC', subject: 'ENGL', catalog: '202', section: '001', state: 'unpublished' },
-        { id: 'c120', sisId: '22611---6302', name: 'Technical Writing', term: '202526SP', campus: 'WORLD', mode: 'WEB', subject: 'ENGL', catalog: '202', section: 'W01', state: 'published' }
+        { id: 'c120', sisId: '22611---6302', name: 'Technical Writing', term: '202526SP', campus: 'WORLD', mode: 'WEB', subject: 'ENGL', catalog: '202', section: 'W01', state: 'published' },
+        { id: 'c105', sisId: '22581---5136', name: 'Intro Stat Bus Dec', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'STAT', catalog: '200', section: '05L', state: 'unpublished' },
+        { id: 'c106', sisId: '22581---5137', name: 'Intro Stat Bus Dec', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'STAT', catalog: '200', section: '06L', state: 'unpublished' },
+        { id: 'c121', sisId: '22581---6103', name: 'Calculus with Analytic Geometry', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'MATH', catalog: '140', section: '003', state: 'unpublished' },
+        { id: 'c122', sisId: '22581---6104', name: 'Calculus with Analytic Geometry', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'MATH', catalog: '140', section: '004', state: 'unpublished' },
+        { id: 'c123', sisId: '22611---6203', name: 'Introduction to Psychology', term: '202526SP', campus: 'UP', mode: 'H7', subject: 'PSYCH', catalog: '100', section: '002', state: 'unpublished' },
+        { id: 'c124', sisId: '22611---6204', name: 'Introduction to Psychology', term: '202526SP', campus: 'UP', mode: 'H7', subject: 'PSYCH', catalog: '100', section: '003', state: 'unpublished' },
+        { id: 'c125', sisId: '22611---6205', name: 'Introduction to Psychology', term: '202526SP', campus: 'WORLD', mode: 'WEB', subject: 'PSYCH', catalog: '100', section: 'W02', state: 'unpublished' },
+        { id: 'c126', sisId: '22581---6303', name: 'Technical Writing', term: '202526FA', campus: 'UP', mode: 'WC', subject: 'ENGL', catalog: '202', section: '002', state: 'unpublished' },
+        { id: 'c127', sisId: '22581---6304', name: 'Technical Writing', term: '202526FA', campus: 'UP', mode: 'WC', subject: 'ENGL', catalog: '202', section: '003', state: 'unpublished' },
+        { id: 'c128', sisId: '22581---6401', name: 'Principles of Biology', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'BIOL', catalog: '110', section: '001', state: 'unpublished' },
+        { id: 'c129', sisId: '22581---6402', name: 'Principles of Biology', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'BIOL', catalog: '110', section: '002', state: 'unpublished' },
+        { id: 'c130', sisId: '22581---6501', name: 'World History', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'HIST', catalog: '101', section: '001', state: 'unpublished' },
+        { id: 'c131', sisId: '22581---6502', name: 'World History', term: '202526FA', campus: 'UP', mode: 'H7', subject: 'HIST', catalog: '101', section: '002', state: 'unpublished' }
     ];
-    const initialMerges = [{ id: 'merge-1', sisId: 'MRG-BIO-110-JLEE', name: 'Intro Stat Bus Dec — Combined Sections', term: '202526FA', baseId: 'c101', sections: ['c101', 'c102'] }];
+    const initialMerges = [
+        { id: 'merge-1', sisId: 'MRG-BIO-110-JLEE', name: 'Intro Stat Bus Dec — Combined Sections', term: '202526FA', baseId: 'c101', sections: ['c101', 'c102'] },
+        { id: 'merge-2', sisId: 'MRG-MATH-140-JLEE', name: 'Calculus with Analytic Geometry — Combined Sections', term: '202526FA', baseId: 'c113', sections: ['c113', 'c114', 'c121'] },
+        { id: 'merge-3', sisId: 'MRG-PSYCH-100-JLEE', name: 'Introduction to Psychology — Combined Sections', term: '202526SP', baseId: 'c116', sections: ['c116', 'c117', 'c123'] },
+        { id: 'merge-4', sisId: 'MRG-ENGL-202-JLEE', name: 'Technical Writing — Combined Sections', term: '202526FA', baseId: 'c119', sections: ['c119', 'c126'] }
+    ];
     let merges;
     let currentStep = 0;
     let action = '';
@@ -61,6 +79,7 @@
             const position = path.indexOf(index);
             if (position >= 0) step.querySelector('[data-step-label]').textContent = `Step ${position + 1} of ${path.length}`;
         });
+        one('[data-review-start-over]').hidden = currentStep !== 3;
         one('[data-action="back"]').hidden = currentStep === 0 || one('[data-completion]').hidden === false;
         one('[data-action="next"]').hidden = currentStep === 3;
         one('[data-action="confirm"]').hidden = currentStep !== 3 || one('[data-completion]').hidden === false;
@@ -190,14 +209,17 @@
 
         one('[data-review-intro]').textContent = intro;
         one('[data-step="3"] h2').textContent = action === 'unmerge' ? 'Review unmerge' : 'Review your changes';
-        one('[data-tree-label]').textContent = 'Base course';
+        one('.tree-panel').classList.toggle('is-create-review', action === 'create');
+        one('[data-create-relationship]').hidden = action !== 'create';
+        const newCourseName = one('#merge-name').value.trim();
+        one('[data-tree-label]').textContent = action === 'create' ? 'Selected base course' : 'Base course';
         one('[data-tree-root]').textContent = base ? courseLabel(base) : '';
         one('[data-tree-root-meta]').textContent = action === 'create'
-            ? `New merged course: ${one('#merge-name').value.trim()}`
+            ? 'Content will be retained in the new merged course below.'
             : action === 'unmerge'
                 ? `Merged course to unmerge: ${currentMerge()?.name || ''}`
                 : `Merged course: ${currentMerge()?.name || ''}`;
-        tree.innerHTML = children.length ? children.map(course => {
+        const sectionTreeItems = children.length ? children.map(course => {
             const isRemoved = removing.has(course.id);
             const isBeingAdded = action === 'add' && selectedSections.includes(course.id);
             let description;
@@ -223,9 +245,17 @@
             }
 
             return `<li class="${isRemoved ? 'is-removed' : ''}"><strong>${escapeHtml(courseLabel(course))}</strong><small>${description}</small><span class="tree-status ${statusClass}">${status}</span></li>`;
-        }).join('') : `<li><strong>No additional sections</strong><small>${action === 'unmerge' ? 'The base course will be restored as a standalone course.' : 'The base course remains the root of this merged course.'}</small></li>`;
-        one('.purpose-check').hidden = action === 'unmerge';
-        one('[data-action="confirm"]').textContent = action === 'unmerge' ? 'Unmerge selected course' : 'Confirm in prototype';
+        }).join('') : `<li><strong>No additional sections</strong><small>${action === 'unmerge' ? 'The base course will be restored as a standalone course.' : action === 'create' ? 'No sections selected for the new merged course.' : 'The base course remains the root of this merged course.'}</small></li>`;
+        tree.innerHTML = action === 'create'
+            ? `<li class="is-new-course"><strong>${escapeHtml(newCourseName)}</strong><small>New merged course created from the selected base course.</small><span class="tree-status tree-status--new">New merged course</span><ul class="course-tree-children">${sectionTreeItems}</ul></li>`
+            : sectionTreeItems;
+        const sectionCount = action === 'unmerge' ? children.length : selectedSections.length;
+        const sectionLabel = sectionCount === 1 ? 'section' : 'sections';
+        one('[data-action="confirm"]').textContent = action === 'create'
+            ? 'Create merged course'
+            : action === 'add' ? `Add ${sectionLabel}`
+                : action === 'remove' ? `Remove ${sectionLabel}`
+                    : `Unmerge ${sectionLabel}`;
     }
 
     function validateCurrentStep() {
@@ -268,19 +298,19 @@
         sectionSearch = '';
         root.querySelectorAll('input[name="base-course"]').forEach(input => { input.checked = false; });
         root.querySelectorAll('input[name="merged-course"]').forEach(input => { input.checked = false; });
-        one('[data-purpose-check]').checked = false;
+        one('[data-navigate-after-confirm]').checked = false;
         one('[data-completion]').hidden = true;
         one('[data-completion]').textContent = '';
-        ['action', 'target', 'sections', 'review'].forEach(name => setError(name));
+        ['action', 'target', 'sections'].forEach(name => setError(name));
         one('[data-action="confirm"]').textContent = 'Confirm in prototype';
+        one('[data-purpose-landing]').hidden = false;
+        one('[data-purpose-status]').textContent = '';
+        one('.stepper').hidden = true;
+        one('.wizard-card').hidden = true;
         renderStep();
     }
 
     function confirmAction() {
-        if (action !== 'unmerge' && !one('[data-purpose-check]').checked) {
-            setError('review', 'Confirm the educational or pedagogical purpose before proceeding.');
-            return;
-        }
         if (action === 'create') {
             const base = selectedTargetCourse();
             merges.push({ id: `merge-${Date.now()}`, sisId: `MRG-${base.sisId}-JLEE`, name: one('#merge-name').value.trim(), term: base.term, baseId: base.id, sections: [base.id, ...selectedSections] });
@@ -295,7 +325,6 @@
                 merge.sections = merge.sections.filter(id => !selectedSections.includes(id));
             }
         }
-        setError('review');
         const messages = {
             create: 'Merged course created in prototype mode. No Canvas changes were made.',
             add: 'Sections added in prototype mode. No Canvas changes were made.',
@@ -356,6 +385,18 @@
         const button = event.target.closest('[data-action]');
         if (!button) return;
         if (button.dataset.action === 'start-over') { reset(); return; }
+        if (button.dataset.action === 'continue-purpose') {
+            one('[data-purpose-landing]').hidden = true;
+            one('.stepper').hidden = false;
+            one('.wizard-card').hidden = false;
+            renderStep();
+            one('.wizard-step:not([hidden]) h2').focus();
+            return;
+        }
+        if (button.dataset.action === 'cancel-purpose') {
+            one('[data-purpose-status]').textContent = 'Merge canceled. You may close this page.';
+            return;
+        }
         if (button.dataset.action === 'back') {
             if (action === 'unmerge' && currentStep === 3) currentStep = 1;
             else if (currentStep > 0) currentStep -= 1;
