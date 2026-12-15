@@ -210,15 +210,16 @@
         one('[data-review-intro]').textContent = intro;
         one('[data-step="3"] h2').textContent = action === 'unmerge' ? 'Review unmerge' : 'Review your changes';
         one('.tree-panel').classList.toggle('is-create-review', action === 'create');
+        one('.tree-panel').classList.toggle('is-existing-merge-review', action !== 'create');
         one('[data-create-relationship]').hidden = action !== 'create';
         const newCourseName = one('#merge-name').value.trim();
-        one('[data-tree-label]').textContent = action === 'create' ? 'Selected base course' : 'Base course';
-        one('[data-tree-root]').textContent = base ? courseLabel(base) : '';
+        one('[data-tree-label]').textContent = action === 'create' ? 'Selected base course' : 'Merged course';
+        one('[data-tree-root]').textContent = action === 'create' ? (base ? courseLabel(base) : '') : currentMerge()?.name || '';
         one('[data-tree-root-meta]').textContent = action === 'create'
             ? 'Content will be retained in the new merged course below.'
             : action === 'unmerge'
-                ? `Merged course to unmerge: ${currentMerge()?.name || ''}`
-                : `Merged course: ${currentMerge()?.name || ''}`;
+                ? `Base course to be restored: ${base ? courseLabel(base) : ''}`
+                : `Base course: ${base ? courseLabel(base) : ''}`;
         const sectionTreeItems = children.length ? children.map(course => {
             const isRemoved = removing.has(course.id);
             const isBeingAdded = action === 'add' && selectedSections.includes(course.id);
