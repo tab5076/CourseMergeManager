@@ -212,6 +212,7 @@
         one('.tree-panel').classList.toggle('is-create-review', action === 'create');
         one('.tree-panel').classList.toggle('is-existing-merge-review', action !== 'create');
         one('[data-create-relationship]').hidden = action !== 'create';
+        one('[data-merge-content-warning]').hidden = action !== 'create' && action !== 'add';
         const newCourseName = one('#merge-name').value.trim();
         one('[data-tree-label]').textContent = action === 'create' ? 'Selected base course' : 'Merged course';
         one('[data-tree-root]').textContent = action === 'create' ? (base ? courseLabel(base) : '') : currentMerge()?.name || '';

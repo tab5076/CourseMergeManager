@@ -1,20 +1,27 @@
 :root, .instui-theme-light {
     color-scheme: light;
-    --psu-blue: #041E42;
-    --psu-light-blue: #1E407C;
-    --canvas-blue: #0374B5;
-    --psu-blue-soft: #E5F3FC;
-    --psu-blue-border: #AFC9DD;
+    --color-primary: #0374B5;
+    --color-primary-hover: #025A8D;
+    --color-surface: #FFFFFF;
+    --color-background: #F5F5F5;
+    --color-text: #2D3B45;
+    --color-border: #C7CDD1;
+    --color-primary-tint: #EFF6FB;
+    --psu-blue: var(--color-primary);
+    --psu-light-blue: var(--color-primary-hover);
+    --canvas-blue: var(--color-primary);
+    --psu-blue-soft: var(--color-primary-tint);
+    --psu-blue-border: var(--color-border);
     --ic-brand-primary: var(--canvas-blue);
     --ic-brand-primary-hover: var(--psu-light-blue);
     --ic-brand-global-nav-bgd: var(--psu-blue);
     --ic-link-color: var(--psu-light-blue);
-    --colors-background-primary: #fff;
-    --colors-background-secondary: #F5F7F9;
-    --colors-border-subtle: #D5DDE3;
-    --colors-border-strong: #C7CDD1;
+    --colors-background-primary: var(--color-surface);
+    --colors-background-secondary: var(--color-background);
+    --colors-border-subtle: var(--color-border);
+    --colors-border-strong: var(--color-border);
     --typography-font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --colors-text-primary: #2D3B45;
+    --colors-text-primary: var(--color-text);
     --colors-text-secondary: #53616D;
     --colors-text-on-color: #FFFFFF;
     --borders-radius-sm: .25rem;
@@ -118,8 +125,8 @@ h2 { color: var(--colors-text-primary); font-size: clamp(1.35rem, 3vw, 1.75rem);
 .wizard-controls { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-md) clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--colors-border-subtle); background: var(--colors-background-secondary); }
 .controls-spacer { flex: 1; }
 .button { min-height: 2.75rem; border: 1px solid transparent; border-radius: var(--borders-radius-md); padding: .625rem 1.125rem; font-size: .9375rem; font-weight: 600; transition: background-color .15s ease, box-shadow .15s ease; }
-.button-primary { border-color: var(--ic-brand-primary); background: var(--ic-brand-primary); color: var(--colors-text-on-color); }
-.button-primary:hover { border-color: var(--ic-brand-primary-hover); background: var(--ic-brand-primary-hover); }
+.button-primary { border-color: var(--color-primary); background: var(--color-primary); color: var(--colors-text-on-color); }
+.button-primary:hover { border-color: var(--color-primary-hover); background: var(--color-primary-hover); }
 .button-secondary { border-color: var(--colors-border-strong); background: var(--colors-background-primary); color: var(--colors-text-primary); }
 .button-secondary:hover { background: var(--colors-background-secondary); }
 .button:focus-visible { outline: none; box-shadow: var(--focus-ring-outer); }
@@ -134,7 +141,7 @@ h2 { color: var(--colors-text-primary); font-size: clamp(1.35rem, 3vw, 1.75rem);
 .course-tree li { position: relative; padding: .65rem 0 .65rem .5rem; }
 .course-tree li::before { position: absolute; top: 1.15rem; left: -1.6rem; width: 1.45rem; border-top: 2px solid var(--colors-border-strong); content: ""; }
 .course-tree li + li { border-top: 1px solid var(--line); }
-.course-tree .is-new-course > strong { color: var(--psu-blue); font-size: 1.05rem; }
+.course-tree .is-new-course > strong { color: var(--psu-blue); font-size: 1.25rem; }
 .course-tree-children { position: relative; margin: .55rem 0 0 .75rem; padding: .1rem 0 .1rem 1.15rem; border-left: 2px solid var(--colors-border-strong); list-style: none; }
 .course-tree .course-tree-children > li { padding: .55rem 0 .55rem .5rem; }
 .course-tree .course-tree-children > li::before { top: 1.05rem; left: -1.2rem; width: 1.05rem; }
@@ -160,10 +167,12 @@ h2 { color: var(--colors-text-primary); font-size: clamp(1.35rem, 3vw, 1.75rem);
     padding: 0;
 }
 .tree-panel.is-create-review .course-tree > .is-new-course {
-    border: 1px solid var(--psu-blue-border);
+    border: 2px solid var(--color-primary);
+    border-left-width: 6px;
     border-radius: var(--borders-radius-md);
-    padding: 1rem;
-    background: #F5F9FC;
+    padding: 1.15rem 1.25rem;
+    background: var(--color-primary-tint);
+    box-shadow: var(--shadows-card-hover);
 }
 .tree-panel.is-create-review .course-tree > .is-new-course::before { display: none; }
 .course-tree strong, .course-tree small { display: block; }
@@ -317,7 +326,7 @@ h2 { font-weight: 600; }
 .tree-status--existing { background: #E5E9ED; color: #49545D; }
 .tree-status--removed { background: #FCE8E6; color: #8A1F08; }
 .tree-status--restored { background: var(--blue-soft); color: var(--psu-blue); }
-.tree-status--new { background: var(--blue-soft); color: var(--psu-blue); }
+.tree-status--new { background: var(--color-primary); color: #fff; }
 .completion-message {
     border: 1px solid #A9C6B4;
     border-left: 4px solid var(--green);
